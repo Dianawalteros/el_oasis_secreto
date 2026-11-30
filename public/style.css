@@ -1927,14 +1927,14 @@ SELLO ANIMADO
     align-items: center;
     gap: 4px;
     padding: 12px 24px;
-    border: 3px solid var(--accent-yellow);
+    border: 3px solid #2d6a4f; /* Verde oscuro */
     border-radius: 8px;
-    background: rgba(240, 192, 64, 0.1);
+    background: rgba(45, 106, 79, 0.15); /* Fondo verde oscuro transparente */
     backdrop-filter: blur(4px);
     transform: rotate(-3deg);
     box-shadow: 
-        0 4px 15px rgba(240, 192, 64, 0.3),
-        inset 0 0 20px rgba(240, 192, 64, 0.1);
+        0 4px 15px rgba(45, 106, 79, 0.4),
+        inset 0 0 20px rgba(45, 106, 79, 0.1);
     overflow: hidden;
 }
 
