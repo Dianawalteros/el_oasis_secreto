@@ -2210,55 +2210,138 @@ TABLERO CON FONDO OSCURO (MANTENIENDO TEMÁTICA OASIS)
     color: #fbbf24 !important; /* Mantiene el amarillo/dorado del contador */
 }
 /* ============================================================
-NÚMEROS ESTILO FICHAS OASIS (ELEGANTE Y MINIMALISTA)
+TABLERO MODERNO "AGUA DE OASIS" (GLASSMORPHISM)
 ============================================================ */
 
-/* Números disponibles - Estilo ficha translúcida */
-.ticket {
+/* Fondo del tablero: Tono agua profunda que conecta con el inicio */
+#pantalla-tablero {
+    background: linear-gradient(180deg, #0f4c5c 0%, #1a7a7a 50%, #0d3b45 100%) !important;
+    position: relative;
+}
+
+/* Efecto de ondas de agua sutiles en el fondo */
+#pantalla-tablero::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: 
+        radial-gradient(circle at 20% 20%, rgba(255, 255, 255, 0.05) 0%, transparent 40%),
+        radial-gradient(circle at 80% 80%, rgba(251, 191, 36, 0.05) 0%, transparent 40%);
+    pointer-events: none;
+}
+
+/* Contenedor principal */
+.tablero-container {
+    position: relative;
+    z-index: 1;
+    padding: 30px 15px;
+}
+
+/* Header con efecto vidrio */
+.tablero-header {
     background: rgba(255, 255, 255, 0.05);
-    border: 1.5px solid rgba(251, 191, 36, 0.3);
-    color: #fbbf24;
-    font-weight: 600;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 20px;
+    padding: 20px;
+    margin-bottom: 25px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+}
+
+.tablero-header h2 {
+    color: #ffffff !important;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem;
+    margin-bottom: 5px;
+}
+
+.tablero-header p {
+    color: rgba(255, 255, 255, 0.8) !important;
     font-size: 0.95rem;
-    box-shadow: none;
-    text-shadow: none;
-    transition: all 0.2s ease;
 }
 
-.ticket::after {
-    display: none; /* Sin animaciones de brillo */
+.tablero-header p:last-child {
+    color: #fbbf24 !important; /* Dorado del inicio */
+    font-weight: 700;
+    font-size: 1.1rem;
+    margin-top: 10px;
 }
 
+/* Grilla de números */
+.tablero {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 10px;
+    max-width: 400px;
+    margin: 0 auto;
+}
+
+/* NÚMEROS DISPONIBLES (Efecto Burbuja de Agua) */
+.ticket {
+    aspect-ratio: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(5px);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 16px;
+    color: #ffffff;
+    font-weight: 600;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+/* Al tocar/pasar el mouse: Brilla en DORADO como los botones del inicio */
 .ticket:hover {
-    background: rgba(251, 191, 36, 0.15);
-    border-color: rgba(251, 191, 36, 0.6);
-    color: #fcd34d;
-    transform: translateY(-2px);
-    box-shadow: 0 4px 12px rgba(251, 191, 36, 0.2);
+    background: rgba(251, 191, 36, 0.2);
+    border-color: #fbbf24;
+    color: #fbbf24;
+    transform: translateY(-3px);
+    box-shadow: 0 0 20px rgba(251, 191, 36, 0.4);
 }
 
-/* Números apartados - Rojo suave */
+/* NÚMEROS APARTADOS (Rojo suave translúcido) */
 .ticket.is-taken {
-    background: rgba(220, 38, 38, 0.15);
-    border-color: rgba(220, 38, 38, 0.3);
-    color: rgba(255, 255, 255, 0.5);
-    opacity: 0.6;
+    background: rgba(239, 68, 68, 0.1);
+    border-color: rgba(239, 68, 68, 0.2);
+    color: rgba(255, 255, 255, 0.4);
+    cursor: not-allowed;
+    box-shadow: none;
 }
 
 .ticket.is-taken:hover {
     transform: none;
+    background: rgba(239, 68, 68, 0.1);
+    border-color: rgba(239, 68, 68, 0.2);
+    color: rgba(255, 255, 255, 0.4);
     box-shadow: none;
 }
 
-/* Números pagados - Verde suave */
+/* NÚMEROS PAGADOS (Verde esmeralda brillante) */
 .ticket.is-paid {
     background: rgba(16, 185, 129, 0.15);
     border-color: rgba(16, 185, 129, 0.4);
     color: #6ee7b7;
-    opacity: 1;
+    cursor: default;
+    box-shadow: 0 0 10px rgba(16, 185, 129, 0.15);
 }
 
 .ticket.is-paid:hover {
     transform: none;
-    box-shadow: none;
+    box-shadow: 0 0 10px rgba(16, 185, 129, 0.15);
+}
+
+/* Ajuste para pantallas muy pequeñas */
+@media (max-width: 360px) {
+    .tablero {
+        gap: 6px;
+    }
+    .ticket {
+        font-size: 0.9rem;
+        border-radius: 12px;
+    }
 }
