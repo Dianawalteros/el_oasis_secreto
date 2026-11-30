@@ -2210,74 +2210,70 @@ TABLERO CON FONDO OSCURO (MANTENIENDO TEMÁTICA OASIS)
     color: #fbbf24 !important; /* Mantiene el amarillo/dorado del contador */
 }
 /* ============================================================
-TABLERO MODERNO "AGUA DE OASIS" (GLASSMORPHISM)
+TABLERO COMPACTO - UNA SOLA PANTALLA (SIN SCROLL)
 ============================================================ */
 
-/* Fondo del tablero: Tono agua profunda que conecta con el inicio */
 #pantalla-tablero {
     background: linear-gradient(180deg, #0f4c5c 0%, #1a7a7a 50%, #0d3b45 100%) !important;
-    position: relative;
+    height: 100vh;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    padding: 10px 8px !important;
+    box-sizing: border-box;
 }
 
-/* Efecto de ondas de agua sutiles en el fondo */
-#pantalla-tablero::before {
-    content: '';
-    position: absolute;
-    top: 0; left: 0; right: 0; bottom: 0;
-    background: 
-        radial-gradient(circle at 20% 20%, rgba(255, 255, 255, 0.05) 0%, transparent 40%),
-        radial-gradient(circle at 80% 80%, rgba(251, 191, 36, 0.05) 0%, transparent 40%);
-    pointer-events: none;
-}
-
-/* Contenedor principal */
 .tablero-container {
-    position: relative;
-    z-index: 1;
-    padding: 30px 15px;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    max-width: 100%;
+    padding: 0;
 }
 
-/* Header con efecto vidrio */
+/* Header compacto */
 .tablero-header {
     background: rgba(255, 255, 255, 0.05);
     backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
     border: 1px solid rgba(255, 255, 255, 0.1);
-    border-radius: 20px;
-    padding: 20px;
-    margin-bottom: 25px;
-    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+    border-radius: 12px;
+    padding: 10px 15px;
+    margin-bottom: 10px;
+    text-align: center;
+    flex-shrink: 0;
 }
 
 .tablero-header h2 {
     color: #ffffff !important;
     font-family: 'Playfair Display', serif;
-    font-size: 1.8rem;
-    margin-bottom: 5px;
+    font-size: 1.3rem;
+    margin: 0 0 4px 0;
 }
 
 .tablero-header p {
     color: rgba(255, 255, 255, 0.8) !important;
-    font-size: 0.95rem;
+    font-size: 0.8rem;
+    margin: 0;
 }
 
 .tablero-header p:last-child {
-    color: #fbbf24 !important; /* Dorado del inicio */
+    color: #fbbf24 !important;
     font-weight: 700;
-    font-size: 1.1rem;
-    margin-top: 10px;
+    font-size: 0.9rem;
+    margin-top: 4px;
 }
 
-/* Grilla de números */
+/* Tablero que ocupa el espacio restante */
 .tablero {
     display: grid;
-    grid-template-columns: repeat(5, 1fr);
-    gap: 10px;
-    max-width: 400px;
-    margin: 0 auto;
+    grid-template-columns: repeat(10, 1fr);
+    gap: 4px;
+    flex: 1;
+    max-width: 100%;
+    align-content: start;
 }
 
-/* NÚMEROS DISPONIBLES (Efecto Burbuja de Agua) */
+/* Números pequeños y compactos */
 .ticket {
     aspect-ratio: 1;
     display: flex;
@@ -2286,62 +2282,60 @@ TABLERO MODERNO "AGUA DE OASIS" (GLASSMORPHISM)
     background: rgba(255, 255, 255, 0.08);
     backdrop-filter: blur(5px);
     border: 1px solid rgba(255, 255, 255, 0.15);
-    border-radius: 16px;
+    border-radius: 8px;
     color: #ffffff;
     font-weight: 600;
-    font-size: 1rem;
+    font-size: clamp(0.65rem, 2.5vw, 0.85rem);
     cursor: pointer;
-    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    transition: all 0.2s ease;
+    padding: 0;
+    min-width: 0;
 }
 
-/* Al tocar/pasar el mouse: Brilla en DORADO como los botones del inicio */
 .ticket:hover {
     background: rgba(251, 191, 36, 0.2);
     border-color: #fbbf24;
     color: #fbbf24;
-    transform: translateY(-3px);
-    box-shadow: 0 0 20px rgba(251, 191, 36, 0.4);
+    transform: scale(1.1);
+    box-shadow: 0 0 10px rgba(251, 191, 36, 0.4);
 }
 
-/* NÚMEROS APARTADOS (Rojo suave translúcido) */
+/* Apartados */
 .ticket.is-taken {
     background: rgba(239, 68, 68, 0.1);
     border-color: rgba(239, 68, 68, 0.2);
     color: rgba(255, 255, 255, 0.4);
     cursor: not-allowed;
-    box-shadow: none;
 }
 
 .ticket.is-taken:hover {
     transform: none;
-    background: rgba(239, 68, 68, 0.1);
-    border-color: rgba(239, 68, 68, 0.2);
-    color: rgba(255, 255, 255, 0.4);
     box-shadow: none;
 }
 
-/* NÚMEROS PAGADOS (Verde esmeralda brillante) */
+/* Pagados */
 .ticket.is-paid {
     background: rgba(16, 185, 129, 0.15);
     border-color: rgba(16, 185, 129, 0.4);
     color: #6ee7b7;
     cursor: default;
-    box-shadow: 0 0 10px rgba(16, 185, 129, 0.15);
 }
 
 .ticket.is-paid:hover {
     transform: none;
-    box-shadow: 0 0 10px rgba(16, 185, 129, 0.15);
+    box-shadow: none;
 }
 
 /* Ajuste para pantallas muy pequeñas */
 @media (max-width: 360px) {
     .tablero {
-        gap: 6px;
+        gap: 3px;
     }
     .ticket {
-        font-size: 0.9rem;
-        border-radius: 12px;
+        font-size: 0.6rem;
+        border-radius: 6px;
+    }
+    .tablero-header h2 {
+        font-size: 1.1rem;
     }
 }
