@@ -1951,8 +1951,8 @@ SELLO ANIMADO
             45deg,
             transparent,
             transparent 2px,
-            rgba(240, 192, 64, 0.05) 2px,
-            rgba(240, 192, 64, 0.05) 4px
+            rgba(45, 106, 79, 0.08) 2px,
+            rgba(45, 106, 79, 0.08) 4px
         );
     pointer-events: none;
 }
@@ -1961,10 +1961,10 @@ SELLO ANIMADO
     font-family: 'Playfair Display', serif;
     font-size: 0.9rem;
     font-weight: 700;
-    color: var(--accent-yellow);
+    color: #2d6a4f; /* Verde oscuro */
     text-transform: uppercase;
     letter-spacing: 2px;
-    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+    text-shadow: 0 2px 4px rgba(255, 255, 255, 0.3);
     position: relative;
     z-index: 1;
 }
